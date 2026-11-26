@@ -6,7 +6,7 @@ import { fadeIn } from "../utils/motion";
 import Icon from "./Icons";
 import SectionHeading from "./SectionHeading";
 
-const ProjectCard = ({ index, name, category, year, description, highlights, stack, accent }) => (
+const ProjectCard = ({ index, name, category, year, description, highlights, stack, accent, links }) => (
   <motion.article
     variants={fadeIn("up", "spring", (index % 2) * 0.12, 0.8)}
     className="glass rounded-2xl overflow-hidden flex flex-col hover:border-accent/50 transition-colors group"
@@ -50,6 +50,23 @@ const ProjectCard = ({ index, name, category, year, description, highlights, sta
           </li>
         ))}
       </ul>
+
+      {links && (
+        <div className="mb-6 flex flex-wrap gap-3">
+          {links.map((link) => (
+            <a
+              key={link.href}
+              href={link.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg border border-line text-[13px] text-white hover:border-accent/60 hover:text-accent2 transition-colors"
+            >
+              {link.label}
+              <Icon name="external" className="w-3.5 h-3.5" />
+            </a>
+          ))}
+        </div>
+      )}
 
       <div className="pt-5 border-t border-line flex flex-wrap gap-2 mt-auto">
         {stack.map((tech) => (
